@@ -24,7 +24,7 @@ def mobius_on_point(T,z):
     if z == inf:
         return T.a / T.c if abs(T.c) > 0 else inf
     den = T.c * z + T.d
-    if abs(den) < 0:
+    if abs(den) < 1e-12: # z is the pole, so it goes to infinity
         return inf
     return (T.a * z + T.b) / den
 
@@ -34,11 +34,13 @@ def compose(A,B):
         A.a*B.a + A.b*B.c, # a, b, c, d
         A.a*B.b + A.b*B.d,
         A.c*B.a + A.d*B.c,
-        A.c*B.b + A.d*B.a)
+        A.c*B.b + A.d*B.d)
 
 def key(T):
-    a, b, c, d = T.a/T.d, T.b/T.d, T.c/T.d, 1.0
-    return tuple(round(x, 5) + 0.0 for z in (a, b, c) for x in (z.real, z.imag))
+    # scaling a matrix doesn't change its map, so divide by d (or by c when d = 0)
+    s = T.d if abs(T.d) > 1e-12 else T.c
+    a, b, c, d = T.a/s, T.b/s, T.c/s, T.d/s
+    return tuple(round(x, 5) + 0.0 for z in (a, b, c, d) for x in (z.real, z.imag))
 
 
 '''
@@ -107,6 +109,7 @@ for g in found.values():
 
 ax.set_xlim(-W, W)
 ax.set_ylim(-W, W)
+ax.set_aspect("equal")
 ax.set_title("Image under symm group")
 plt.show()
 

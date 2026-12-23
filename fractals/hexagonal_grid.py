@@ -17,7 +17,7 @@ gen = np.array([[3.0, 1.5],
         [0.0, 1.5 * sqr3]]) # columns of a 2x2 matrix
 
 W = 10 #half width of visible window
-N = 12 # search range for (k, 1), larger than needed.
+N = 12 # search range for (k, l), larger than needed.
 
 fig, ax = plt.subplots(figsize = (8,8))
 
